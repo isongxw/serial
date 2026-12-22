@@ -7,6 +7,7 @@ export function computeItemHash(item: {
   content?: string | null;
   thumbnail?: string | null;
   postedAt?: Date | null;
+  audioUrl?: string | null;
 }): string {
   const data = [
     item.contentId,
@@ -15,6 +16,7 @@ export function computeItemHash(item: {
     item.content ?? "",
     item.thumbnail ?? "",
     item.postedAt?.getTime() ?? "",
+    item.audioUrl ?? "",
   ].join("\0");
 
   return createHash("sha256").update(data).digest("hex");

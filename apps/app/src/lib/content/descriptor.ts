@@ -18,11 +18,13 @@ export type ContentPlatform = z.infer<typeof contentPlatformSchema>;
 export const CONTENT_TYPE = {
   TEXT: "text",
   VIDEO: "video",
+  AUDIO: "audio",
 } as const;
 
 export const contentTypeSchema = z.enum([
   CONTENT_TYPE.TEXT,
   CONTENT_TYPE.VIDEO,
+  CONTENT_TYPE.AUDIO,
 ]);
 export type ContentType = z.infer<typeof contentTypeSchema>;
 
@@ -46,12 +48,12 @@ export const contentDescriptorSchema = z
   })
   .superRefine((descriptor, context) => {
     if (
-      descriptor.contentType === CONTENT_TYPE.TEXT &&
+      descriptor.contentType !== CONTENT_TYPE.VIDEO &&
       descriptor.orientation !== null
     ) {
       context.addIssue({
         code: "custom",
-        message: "Text content cannot have a video orientation",
+        message: "Only video content can have a video orientation",
         path: ["orientation"],
       });
     }
@@ -97,9 +99,9 @@ export function normalizeContentDescriptor(
   return contentDescriptorSchema.parse({
     ...descriptor,
     orientation:
-      descriptor.contentType === CONTENT_TYPE.TEXT
-        ? null
-        : descriptor.orientation,
+      descriptor.contentType === CONTENT_TYPE.VIDEO
+        ? descriptor.orientation
+        : null,
     contentId: descriptor.contentId?.trim() || null,
   });
 }

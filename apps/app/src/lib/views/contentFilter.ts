@@ -80,6 +80,11 @@ export function contentFilterAllowsDescriptor(
   if (descriptor.contentType === CONTENT_TYPE.TEXT) {
     return hasContentFilterOption(filter, CONTENT_FILTER_OPTION.TEXT);
   }
+  if (descriptor.contentType === CONTENT_TYPE.AUDIO) {
+    // Podcast episodes follow the media ("videos") filter option until a
+    // dedicated audio filter option exists.
+    return hasContentFilterOption(filter, CONTENT_FILTER_OPTION.VIDEOS);
+  }
   return effectiveVideoOrientation(descriptor.orientation) ===
     VIDEO_ORIENTATION.VERTICAL
     ? hasContentFilterOption(filter, CONTENT_FILTER_OPTION.SHORTS)
@@ -118,6 +123,10 @@ export function contentFilterColumnAllowsDescriptor(input: {
       eq(input.contentType, CONTENT_TYPE.VIDEO),
       eq(input.orientation, VIDEO_ORIENTATION.VERTICAL),
     ),
+    and(
+      contentFilterColumnHasOption(input.filter, CONTENT_FILTER_OPTION.VIDEOS),
+      eq(input.contentType, CONTENT_TYPE.AUDIO),
+    ),
   );
 }
 
@@ -139,6 +148,7 @@ export function contentFilterSqlPredicate(input: {
           ne(input.orientation, VIDEO_ORIENTATION.VERTICAL),
         ),
       ),
+      eq(input.contentType, CONTENT_TYPE.AUDIO),
     );
   }
   if (hasContentFilterOption(input.filter, CONTENT_FILTER_OPTION.SHORTS)) {

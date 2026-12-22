@@ -74,7 +74,7 @@ export function shouldRetainBookmarkCapture(
 }
 
 export function canOpenOfflineContent(input: {
-  contentType: "text" | "video";
+  contentType: "text" | "video" | "audio";
   hasBody: boolean;
 }) {
   return input.contentType === "text" && input.hasBody;
@@ -82,7 +82,7 @@ export function canOpenOfflineContent(input: {
 
 export function canOpenContent(input: {
   connectionState: ConnectionState;
-  contentType: "text" | "video";
+  contentType: "text" | "video" | "audio";
   hasBody: boolean;
 }) {
   return (

@@ -384,18 +384,22 @@ const PREVIEW_STRATEGIES = {
   website: {
     text: useGeneralPreview,
     video: useGeneralPreview,
+    audio: useGeneralPreview,
   },
   youtube: {
     text: useGeneralPreview,
     video: youtubeVideoPreview,
+    audio: useGeneralPreview,
   },
   peertube: {
     text: useGeneralPreview,
     video: useGeneralPreview,
+    audio: useGeneralPreview,
   },
   nebula: {
     text: useGeneralPreview,
     video: useGeneralPreview,
+    audio: useGeneralPreview,
   },
 } as const satisfies Record<
   BookmarkContentPlatform,

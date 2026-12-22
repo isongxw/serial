@@ -22,6 +22,12 @@ export type RSSContent = {
   thumbnail?: string;
   content?: string;
   contentSnippet?: string;
+  /** Audio enclosure URL for podcast episodes (enclosure or media:content audio). */
+  audioUrl?: string;
+  /** Episode duration in seconds parsed from itunes:duration. */
+  audioDurationSeconds?: number;
+  /** Transcript URL advertised by the feed (podcast:transcript). */
+  transcriptUrl?: string;
   source?: {
     title?: string;
     description?: string;

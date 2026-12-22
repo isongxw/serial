@@ -83,6 +83,8 @@ export const setWatchedValue = protectedProcedure
           createdAt: feedItems.createdAt,
           updatedAt: feedItems.updatedAt,
           contentHash: feedItems.contentHash,
+          audioUrl: feedItems.audioUrl,
+          transcriptUrl: feedItems.transcriptUrl,
         });
 
       if (!updatedItem) {
@@ -230,6 +232,8 @@ export const setWatchLaterValue = protectedProcedure
           createdAt: feedItems.createdAt,
           updatedAt: feedItems.updatedAt,
           contentHash: feedItems.contentHash,
+          audioUrl: feedItems.audioUrl,
+          transcriptUrl: feedItems.transcriptUrl,
         });
 
       if (!updatedItem) {

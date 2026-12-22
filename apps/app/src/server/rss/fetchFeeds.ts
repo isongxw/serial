@@ -169,10 +169,18 @@ async function insertFeedItems(
   }
 
   const targetFeed = databaseFeeds.find((feed) => feed.id === feedId);
-  const feedContentType =
-    targetFeed?.platform === "website" ? CONTENT_TYPE.TEXT : CONTENT_TYPE.VIDEO;
+  const isWebsiteFeed = targetFeed?.platform === "website";
   const feedItemList: Array<typeof feedItems.$inferInsert> = items.map(
     (item) => {
+      // A website feed can mix articles and podcast episodes: items carrying
+      // an audio enclosure (or a transcript) become AUDIO content.
+      const isAudioItem =
+        isWebsiteFeed && Boolean(item.audioUrl ?? item.transcriptUrl);
+      const feedContentType = isAudioItem
+        ? CONTENT_TYPE.AUDIO
+        : isWebsiteFeed
+          ? CONTENT_TYPE.TEXT
+          : CONTENT_TYPE.VIDEO;
       let normalizedUrl: string | null = null;
       try {
         normalizedUrl = normalizedBookmarkUrlOverride(item.url);
@@ -192,7 +200,12 @@ async function insertFeedItems(
         url: item.url,
         normalizedUrl,
         postedAt: new Date(item.publishedDate),
-        orientation: checkFeedItemIsVerticalFromUrl(item.url),
+        orientation: isAudioItem
+          ? null
+          : checkFeedItemIsVerticalFromUrl(item.url),
+        audioUrl: item.audioUrl ?? null,
+        transcriptUrl: item.transcriptUrl ?? null,
+        duration: item.audioDurationSeconds ?? 0,
       } satisfies typeof feedItems.$inferInsert;
     },
   );
@@ -256,6 +269,9 @@ async function insertFeedItems(
             "thumbnail",
             "title",
             "url",
+            "audioUrl",
+            "transcriptUrl",
+            "duration",
           ]),
         })
         .returning(),

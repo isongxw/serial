@@ -1,7 +1,7 @@
 export type BookmarkContentPlatform =
   "website" | "youtube" | "peertube" | "nebula";
 
-export type BookmarkContentType = "text" | "video";
+export type BookmarkContentType = "text" | "video" | "audio";
 
 export type BookmarkContentDescriptor = {
   platform: BookmarkContentPlatform;
@@ -28,6 +28,11 @@ export const CONTENT_CAPABILITIES = {
       pageCapture: "disallowed",
       originActionLabel: "Open in Website",
     },
+    audio: {
+      nativeOpening: "reader",
+      pageCapture: "disallowed",
+      originActionLabel: "Open in Website",
+    },
   },
   youtube: {
     text: {
@@ -37,6 +42,11 @@ export const CONTENT_CAPABILITIES = {
     },
     video: {
       nativeOpening: "player",
+      pageCapture: "disallowed",
+      originActionLabel: "View on YouTube",
+    },
+    audio: {
+      nativeOpening: "origin",
       pageCapture: "disallowed",
       originActionLabel: "View on YouTube",
     },
@@ -52,6 +62,11 @@ export const CONTENT_CAPABILITIES = {
       pageCapture: "disallowed",
       originActionLabel: "View on PeerTube",
     },
+    audio: {
+      nativeOpening: "origin",
+      pageCapture: "disallowed",
+      originActionLabel: "View on PeerTube",
+    },
   },
   nebula: {
     text: {
@@ -60,6 +75,11 @@ export const CONTENT_CAPABILITIES = {
       originActionLabel: "View on Nebula",
     },
     video: {
+      nativeOpening: "origin",
+      pageCapture: "disallowed",
+      originActionLabel: "View on Nebula",
+    },
+    audio: {
       nativeOpening: "origin",
       pageCapture: "disallowed",
       originActionLabel: "View on Nebula",
