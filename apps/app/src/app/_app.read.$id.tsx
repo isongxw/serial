@@ -17,6 +17,7 @@ import { useFlagState } from "~/lib/hooks/useFlagState";
 import classes from "~/components/feed/read/article.module.css";
 import { useFeedItemValue } from "~/lib/data/store";
 import { ArticleContent } from "~/components/feed/read/ArticleContent";
+import { AudioPlayer } from "~/components/feed/listen/AudioPlayer";
 import { useOpenOriginalShortcut } from "~/lib/hooks/useOpenOriginalShortcut";
 import {
   getClosestVisibleElement,
@@ -129,6 +130,9 @@ function FeedReader({
 
   const feed = feeds.find((f) => f.id === feedItem?.feedId);
 
+  const isAudioEpisode =
+    feedItem?.contentType === "audio" && Boolean(feedItem.audioUrl);
+
   const { zoom } = useZoom();
   const articleWidthLayout = getArticleWidthLayout(zoom);
 
@@ -153,7 +157,7 @@ function FeedReader({
   useRestoreArticleProgress({
     contentId: id,
     articleElement,
-    progress: feedItem?.progress,
+    progress: isAudioEpisode ? undefined : feedItem?.progress,
     ready: hasRefreshedFeedItem,
   });
 
@@ -161,6 +165,9 @@ function FeedReader({
   useDebouncedSaveProgress({
     contentId: id,
     getProgress: () => {
+      // Audio episodes store playback position (seconds) via the AudioPlayer;
+      // scroll position must not overwrite it.
+      if (isAudioEpisode) return { progress: -1, duration: 0 };
       const elements = getElements(articleRef.current);
       const closestVisibleIndex = getClosestVisibleElement(elements);
       return {
@@ -195,6 +202,18 @@ function FeedReader({
         )}
         <span className="line-clamp-1 font-sans text-sm">{feed?.name}</span>
       </div>
+      {isAudioEpisode && feedItem?.audioUrl ? (
+        <AudioPlayer
+          itemId={feedItem.id}
+          feedId={feedItem.feedId}
+          src={feedItem.audioUrl}
+          title={feedItem.title}
+          author={feedItem.author || feed?.name || ""}
+          thumbnail={feedItem.thumbnail || feed?.imageUrl || undefined}
+          initialPosition={feedItem.progress ?? 0}
+          durationHint={feedItem.duration ?? 0}
+        />
+      ) : null}
       <div key={id} className="relative w-full">
         <ArticleSidebars
           article={articleElement}
