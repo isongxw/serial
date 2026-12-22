@@ -37,6 +37,8 @@ function makeItem(pageIndex: number, itemIndex: number): ApplicationFeedItem {
     isWatchedUpdatedAt: null,
     isWatchLaterUpdatedAt: null,
     contentHash: id,
+    audioUrl: null,
+    transcriptUrl: null,
   };
 }
 

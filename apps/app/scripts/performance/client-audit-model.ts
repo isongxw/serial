@@ -320,6 +320,8 @@ function makeFeedItem(index: number): ApplicationFeedItem {
     isWatchedUpdatedAt: date,
     isWatchLaterUpdatedAt: date,
     contentHash: `feed-hash-${index}`,
+    audioUrl: null,
+    transcriptUrl: null,
   };
 }
 

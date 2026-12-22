@@ -31,6 +31,8 @@ function savedItem(isWatched: boolean): ApplicationFeedItem {
     isWatchedUpdatedAt: NOW,
     isWatchLaterUpdatedAt: NOW,
     contentHash: null,
+    audioUrl: null,
+    transcriptUrl: null,
     platform: "website",
   };
 }

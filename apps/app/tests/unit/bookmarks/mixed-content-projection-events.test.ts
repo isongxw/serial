@@ -112,6 +112,8 @@ function feedItem(id: string, url: string): ApplicationFeedItem {
     isWatchedUpdatedAt: null,
     isWatchLaterUpdatedAt: null,
     contentHash: null,
+    audioUrl: null,
+    transcriptUrl: null,
     platform: "website",
   };
 }

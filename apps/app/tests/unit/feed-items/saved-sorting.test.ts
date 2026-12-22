@@ -39,6 +39,8 @@ function item(
     contentType: "text",
     orientation: null,
     contentHash: null,
+    audioUrl: null,
+    transcriptUrl: null,
     ...input,
   };
 }

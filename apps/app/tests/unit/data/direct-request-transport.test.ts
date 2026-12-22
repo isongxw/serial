@@ -71,6 +71,8 @@ function feedItem(): ApplicationFeedItem {
     isWatchedUpdatedAt: null,
     isWatchLaterUpdatedAt: null,
     contentHash: "content-hash",
+    audioUrl: null,
+    transcriptUrl: null,
     platform: "website",
   };
 }

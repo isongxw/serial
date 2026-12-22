@@ -63,6 +63,8 @@ function feedItem(
     isWatchedUpdatedAt: null,
     isWatchLaterUpdatedAt: null,
     contentHash: id,
+    audioUrl: null,
+    transcriptUrl: null,
     platform: "website",
     ...overrides,
   };

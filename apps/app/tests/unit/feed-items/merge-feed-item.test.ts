@@ -31,6 +31,8 @@ function makeItem(
     isWatchedUpdatedAt: null,
     isWatchLaterUpdatedAt: null,
     contentHash: "hash-1",
+    audioUrl: null,
+    transcriptUrl: null,
     platform: "website",
     ...overrides,
   };

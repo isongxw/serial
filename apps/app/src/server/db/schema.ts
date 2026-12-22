@@ -313,7 +313,7 @@ export const feedItems = sqliteTable(
     content: text("content").notNull().default(""),
     contentSnippet: text("content_snippet").notNull().default(""),
     contentType: text("content_type", {
-      enum: [CONTENT_TYPE.TEXT, CONTENT_TYPE.VIDEO],
+      enum: [CONTENT_TYPE.TEXT, CONTENT_TYPE.VIDEO, CONTENT_TYPE.AUDIO],
     })
       .notNull()
       .default(CONTENT_TYPE.TEXT),
@@ -338,6 +338,10 @@ export const feedItems = sqliteTable(
       mode: "timestamp",
     }),
     contentHash: text("content_hash"),
+    // Podcast episodes: audio enclosure URL and optional transcript URL
+    // advertised by the feed (podcast:transcript).
+    audioUrl: text("audio_url", { length: 2048 }),
+    transcriptUrl: text("transcript_url", { length: 2048 }),
   },
   (example) => [
     unique().on(example.url, example.feedId),
@@ -454,7 +458,7 @@ export const bookmarks = sqliteTable(
       .notNull()
       .default(CONTENT_PLATFORM.WEBSITE),
     contentType: text("content_type", {
-      enum: [CONTENT_TYPE.TEXT, CONTENT_TYPE.VIDEO],
+      enum: [CONTENT_TYPE.TEXT, CONTENT_TYPE.VIDEO, CONTENT_TYPE.AUDIO],
     })
       .notNull()
       .default(CONTENT_TYPE.TEXT),
@@ -929,3 +933,82 @@ export const appConfig = sqliteTable("app_config", {
     .notNull(),
 });
 export type DatabaseAppConfig = typeof appConfig.$inferSelect;
+
+// === Podcast transcripts (local faster-whisper + AI summary) ===
+
+export const TRANSCRIPT_STATUS = {
+  QUEUED: "queued",
+  DOWNLOADING: "downloading",
+  TRANSCRIBING: "transcribing",
+  SUMMARIZING: "summarizing",
+  READY: "ready",
+  ERROR: "error",
+} as const;
+
+export const podcastTranscripts = sqliteTable(
+  "podcast_transcript",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    feedItemId: text("feed_item_id")
+      .notNull()
+      .references(() => feedItems.id, { onDelete: "cascade" }),
+    status: text("status", {
+      enum: [
+        TRANSCRIPT_STATUS.QUEUED,
+        TRANSCRIPT_STATUS.DOWNLOADING,
+        TRANSCRIPT_STATUS.TRANSCRIBING,
+        TRANSCRIPT_STATUS.SUMMARIZING,
+        TRANSCRIPT_STATUS.READY,
+        TRANSCRIPT_STATUS.ERROR,
+      ],
+    })
+      .notNull()
+      .default(TRANSCRIPT_STATUS.QUEUED),
+    progress: integer("progress", { mode: "number" }).notNull().default(0),
+    model: text("model"),
+    language: text("language"),
+    durationSeconds: integer("duration_seconds", { mode: "number" })
+      .notNull()
+      .default(0),
+    transcriptText: text("transcript_text"),
+    segmentsJson: text("segments_json"),
+    summary: text("summary"),
+    summaryModel: text("summary_model"),
+    error: text("error"),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .$default(() => new Date())
+      .notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .$default(() => new Date())
+      .notNull(),
+  },
+  (table) => [unique().on(table.feedItemId)],
+);
+export type TranscriptStatus =
+  (typeof TRANSCRIPT_STATUS)[keyof typeof TRANSCRIPT_STATUS];
+export type DatabasePodcastTranscript = typeof podcastTranscripts.$inferSelect;
+
+// === AI summary settings (per-user override of the env default) ===
+
+export const aiSummarySettings = sqliteTable("ai_summary_settings", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  userId: text("user_id")
+    .notNull()
+    .unique()
+    .references(() => user.id, { onDelete: "cascade" }),
+  baseUrl: text("base_url", { length: 512 }).notNull(),
+  model: text("model", { length: 256 }).notNull(),
+  apiKeyEncrypted: text("api_key_encrypted"),
+  apiKeyLast4: text("api_key_last4", { length: 8 }),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+});
+export type DatabaseAiSummarySettings = typeof aiSummarySettings.$inferSelect;

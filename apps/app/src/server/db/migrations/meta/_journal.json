@@ -344,6 +344,27 @@
       "when": 1788308557717,
       "tag": "0048_normal_stryfe",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "6",
+      "when": 1797939406812,
+      "tag": "0049_spotty_sheva_callister",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "6",
+      "when": 1797942616032,
+      "tag": "0050_productive_red_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "6",
+      "when": 1797950613923,
+      "tag": "0051_smooth_shadow_king",
+      "breakpoints": true
     }
   ]
 }
