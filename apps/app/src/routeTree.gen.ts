@@ -26,6 +26,7 @@ import { Route as AppTagsRouteImport } from './app/_app.tags'
 import { Route as AppImportRouteImport } from './app/_app.import'
 import { Route as AppFeedsRouteImport } from './app/_app.feeds'
 import { Route as AppDebugRouteImport } from './app/_app.debug'
+import { Route as AppAiSettingsRouteImport } from './app/_app.ai-settings'
 import { Route as AppAdminIndexRouteImport } from './app/_app.admin.index'
 import { Route as ApiRpcSplatRouteImport } from './app/api/rpc.$'
 import { Route as ApiExtensionFeedsRouteImport } from './app/api.extension.feeds'
@@ -127,6 +128,11 @@ const AppDebugRoute = AppDebugRouteImport.update({
   path: '/debug',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAiSettingsRoute = AppAiSettingsRouteImport.update({
+  id: '/ai-settings',
+  path: '/ai-settings',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -215,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/maintenance': typeof MaintenanceRoute
   '/sitemap': typeof SitemapRoute
   '/sw.js': typeof SwDotjsRoute
+  '/ai-settings': typeof AppAiSettingsRoute
   '/debug': typeof AppDebugRoute
   '/feeds': typeof AppFeedsRoute
   '/import': typeof AppImportRoute
@@ -248,6 +255,7 @@ export interface FileRoutesByTo {
   '/maintenance': typeof MaintenanceRoute
   '/sitemap': typeof SitemapRoute
   '/sw.js': typeof SwDotjsRoute
+  '/ai-settings': typeof AppAiSettingsRoute
   '/debug': typeof AppDebugRoute
   '/feeds': typeof AppFeedsRoute
   '/import': typeof AppImportRoute
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   '/maintenance': typeof MaintenanceRoute
   '/sitemap': typeof SitemapRoute
   '/sw.js': typeof SwDotjsRoute
+  '/_app/ai-settings': typeof AppAiSettingsRoute
   '/_app/debug': typeof AppDebugRoute
   '/_app/feeds': typeof AppFeedsRoute
   '/_app/import': typeof AppImportRoute
@@ -321,6 +330,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/sitemap'
     | '/sw.js'
+    | '/ai-settings'
     | '/debug'
     | '/feeds'
     | '/import'
@@ -354,6 +364,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/sitemap'
     | '/sw.js'
+    | '/ai-settings'
     | '/debug'
     | '/feeds'
     | '/import'
@@ -389,6 +400,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/sitemap'
     | '/sw.js'
+    | '/_app/ai-settings'
     | '/_app/debug'
     | '/_app/feeds'
     | '/_app/import'
@@ -556,6 +568,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDebugRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/ai-settings': {
+      id: '/_app/ai-settings'
+      path: '/ai-settings'
+      fullPath: '/ai-settings'
+      preLoaderRoute: typeof AppAiSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/admin/': {
       id: '/_app/admin/'
       path: '/admin'
@@ -672,6 +691,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppAiSettingsRoute: typeof AppAiSettingsRoute
   AppDebugRoute: typeof AppDebugRoute
   AppFeedsRoute: typeof AppFeedsRoute
   AppImportRoute: typeof AppImportRoute
@@ -690,6 +710,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAiSettingsRoute: AppAiSettingsRoute,
   AppDebugRoute: AppDebugRoute,
   AppFeedsRoute: AppFeedsRoute,
   AppImportRoute: AppImportRoute,

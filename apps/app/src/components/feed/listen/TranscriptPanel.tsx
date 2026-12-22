@@ -8,6 +8,7 @@ import {
   RefreshCwIcon,
   SparklesIcon,
 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { MarkdownContent } from "./MarkdownContent";
 import { Button } from "~/components/ui/button";
@@ -222,7 +223,12 @@ export function TranscriptPanel({ feedItemId }: { feedItemId: string }) {
               <div className="text-muted-foreground space-y-2 py-1 text-sm">
                 <p>
                   逐字稿已生成。尚未配置 AI 总结模型，请前往{" "}
-<span className="text-primary font-medium">AI 总结设置</span>{" "}
+                  <Link
+                    to="/ai-settings"
+                    className="text-primary font-medium underline underline-offset-2"
+                  >
+                    AI 总结设置
+                  </Link>{" "}
                   页面填写接口地址、模型与 API Key。
                 </p>
                 <p className="text-xs">

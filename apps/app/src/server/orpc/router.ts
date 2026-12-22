@@ -14,6 +14,7 @@ import * as subscriptionRouter from "~/server/api/routers/subscriptionRouter";
 import * as bookmarkRouter from "~/server/api/routers/bookmarkRouter";
 import * as mixedContentRouter from "~/server/api/routers/mixedContentRouter";
 import * as transcriptRouter from "~/server/api/routers/transcriptRouter";
+import * as aiSettingsRouter from "~/server/api/routers/aiSettingsRouter";
 
 export const orpcRouter = {
   admin: adminRouter,
@@ -32,4 +33,5 @@ export const orpcRouter = {
   bookmark: bookmarkRouter,
   mixedContent: mixedContentRouter,
   transcript: transcriptRouter,
+  aiSettings: aiSettingsRouter,
 };

@@ -6,6 +6,7 @@ import {
   NotebookIcon,
   PaletteIcon,
   ShieldIcon,
+  SparklesIcon,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { ColorThemeDropdownSidebar } from "./color-theme/ColorThemePopoverButton";
@@ -34,6 +35,14 @@ export function LeftSidebarBottomNav() {
                 <span>Appearance</span>
               </SidebarMenuButton>
             </ColorThemeDropdownSidebar>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Link to="/ai-settings">
+                <SparklesIcon />
+                <span>AI 总结</span>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
