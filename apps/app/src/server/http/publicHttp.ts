@@ -35,12 +35,29 @@ export function validatePublicAddresses(
   return results;
 }
 
+/**
+ * Local development behind proxies that use "fake-IP" DNS (e.g. Clash/Surge
+ * TUN mode) resolves public hostnames into the benchmarking range
+ * (198.18.0.0/15), which fails the public-address check. An explicit opt-in
+ * skips that check outside production only; never enable this on a server.
+ */
+function allowsNonPublicOutboundTargets() {
+  return (
+    process.env.NODE_ENV !== "production" &&
+    process.env.SERIAL_ALLOW_NON_PUBLIC_OUTBOUND === "true"
+  );
+}
+
 export async function resolvePublicAddresses(hostname: string) {
   let results;
   try {
     results = await lookup(hostname, { all: true, verbatim: true });
   } catch {
     throw new BlockedOutboundTargetError("The outbound target is unavailable");
+  }
+
+  if (allowsNonPublicOutboundTargets()) {
+    return results;
   }
 
   return validatePublicAddresses(results);
@@ -59,11 +76,16 @@ export function validatePublicHttpUrl(value: string) {
 
   const expectedPort = parsed.protocol === "http:" ? "80" : "443";
   const effectivePort = parsed.port || expectedPort;
+  // The local-dev opt-in above also lifts the default-port rule so local test
+  // fixtures (e.g. http://127.0.0.1:8899) can be fetched. Production keeps
+  // the strict default-port check.
+  const portAllowed =
+    effectivePort === expectedPort || allowsNonPublicOutboundTargets();
   if (
     (parsed.protocol !== "http:" && parsed.protocol !== "https:") ||
     parsed.username ||
     parsed.password ||
-    effectivePort !== expectedPort
+    !portAllowed
   ) {
     throw new BlockedOutboundTargetError("The outbound target is not allowed");
   }
