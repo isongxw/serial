@@ -71,6 +71,10 @@ AGENTS.md
 
 data/libsql
 
+# local podcast transcription runtime (faster-whisper venv, audio cache, models)
+apps/app/.venv-transcribe/
+apps/app/.cache/
+
 # testing
 playwright-report
 test-results

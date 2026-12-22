@@ -18,6 +18,7 @@ import classes from "~/components/feed/read/article.module.css";
 import { useFeedItemValue } from "~/lib/data/store";
 import { ArticleContent } from "~/components/feed/read/ArticleContent";
 import { AudioPlayer } from "~/components/feed/listen/AudioPlayer";
+import { TranscriptPanel } from "~/components/feed/listen/TranscriptPanel";
 import { useOpenOriginalShortcut } from "~/lib/hooks/useOpenOriginalShortcut";
 import {
   getClosestVisibleElement,
@@ -213,6 +214,9 @@ function FeedReader({
           initialPosition={feedItem.progress ?? 0}
           durationHint={feedItem.duration ?? 0}
         />
+      ) : null}
+      {isAudioEpisode && feedItem ? (
+        <TranscriptPanel feedItemId={feedItem.id} />
       ) : null}
       <div key={id} className="relative w-full">
         <ArticleSidebars

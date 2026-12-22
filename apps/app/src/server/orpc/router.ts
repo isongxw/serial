@@ -13,6 +13,7 @@ import * as viewFeedsRouter from "~/server/api/routers/viewFeedsRouter";
 import * as subscriptionRouter from "~/server/api/routers/subscriptionRouter";
 import * as bookmarkRouter from "~/server/api/routers/bookmarkRouter";
 import * as mixedContentRouter from "~/server/api/routers/mixedContentRouter";
+import * as transcriptRouter from "~/server/api/routers/transcriptRouter";
 
 export const orpcRouter = {
   admin: adminRouter,
@@ -30,4 +31,5 @@ export const orpcRouter = {
   subscription: subscriptionRouter,
   bookmark: bookmarkRouter,
   mixedContent: mixedContentRouter,
+  transcript: transcriptRouter,
 };
